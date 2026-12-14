@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import prettier from 'eslint-config-prettier';
 import eslintPluginImportX from 'eslint-plugin-import-x';
 import pluginVue from 'eslint-plugin-vue';
 import { configs as tsConfigs, parser as tsParser } from 'typescript-eslint';
@@ -10,6 +11,7 @@ export default [
   eslintPluginImportX.flatConfigs.typescript,
   ...tsConfigs.recommended,
   ...pluginVue.configs['flat/recommended'],
+  prettier,
   {
     languageOptions: {
       parser: tsParser,
@@ -126,4 +128,9 @@ export default [
       'vue/multi-word-component-names': 'off',
     },
   },
-];
+].map((config) => ({
+  ...config,
+  files: config.files?.every((pattern) => pattern.endsWith('.vue'))
+    ? config.files
+    : ['src/**/*.vue'],
+}));
