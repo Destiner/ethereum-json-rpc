@@ -1,9 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "import"
-  ],
+  "plugins": ["typescript", "import"],
   "categories": {
     "correctness": "off"
   },
@@ -12,12 +9,63 @@
     "node": true,
     "browser": true
   },
-  "ignorePatterns": [
-    "**/dist/**",
-    "**/node_modules/**",
-    "**/*.vue"
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/*.vue"],
+  "jsPlugins": [
+    {
+      "name": "import-policy",
+      "specifier": "eslint-plugin-import-x"
+    }
   ],
+  "settings": {
+    "import-x/extensions": [
+      ".ts",
+      ".tsx",
+      ".cts",
+      ".mts",
+      ".js",
+      ".jsx",
+      ".cjs",
+      ".mjs"
+    ],
+    "import-x/external-module-folders": ["node_modules", "node_modules/@types"],
+    "import-x/parsers": {
+      "@typescript-eslint/parser": [".ts", ".tsx", ".cts", ".mts"]
+    },
+    "import-x/resolver": {
+      "typescript": true
+    }
+  },
   "rules": {
+    "import-policy/no-unresolved": "error",
+    "import-policy/order": [
+      "error",
+      {
+        "groups": [
+          "builtin",
+          "external",
+          "internal",
+          "parent",
+          "sibling",
+          "index"
+        ],
+        "newlines-between": "always",
+        "alphabetize": {
+          "order": "asc"
+        }
+      }
+    ],
+    "import-policy/no-extraneous-dependencies": [
+      "error",
+      {
+        "devDependencies": [
+          "eslint.config.js",
+          "vite.config.ts",
+          "src/scripts/fetchProviders.ts",
+          "test/**/*.test.ts"
+        ]
+      }
+    ],
+    "import-policy/no-unused-modules": "error",
     "constructor-super": "error",
     "for-direction": "error",
     "getter-return": "error",
@@ -117,12 +165,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.ts",
-        "**/*.tsx",
-        "**/*.mts",
-        "**/*.cts"
-      ],
+      "files": ["**/*.ts", "**/*.tsx", "**/*.mts", "**/*.cts"],
       "rules": {
         "constructor-super": "off",
         "getter-return": "off",
