@@ -616,9 +616,7 @@ function getPythonWeb3Request(method: MethodId, params: unknown[]): string {
       return `count = w3.eth.get_transaction_count('${params[0]}', '${params[1]}')`;
     case GET_BLOCK_BY_HASH:
     case GET_BLOCK_BY_NUMBER:
-      return `block = w3.eth.get_block('${params[0]}', ${
-        params[1] ? 'True' : 'False'
-      })`;
+      return `block = w3.eth.get_block('${params[0]}', ${params[1] ? 'True' : 'False'})`;
     case GET_TRANSACTION_BY_HASH:
       return `transaction = w3.eth.get_transaction('${params[0]}')`;
     case GET_TRANSACTION_RECEIPT:

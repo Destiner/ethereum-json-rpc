@@ -22,10 +22,13 @@ jobs:
         uses: oven-sh/setup-bun@v2
 
       - name: Clean install
-        run: bun install
+        run: bun install --frozen-lockfile
 
       - name: Lint
         run: bun run lint
+
+      - name: Formatting
+        run: bun run format:check
 
       - name: Type checking
         run: bun run typecheck
